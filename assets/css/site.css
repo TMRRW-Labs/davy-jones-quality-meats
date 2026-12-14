@@ -770,3 +770,70 @@ a.card:hover .card__more::after { transform: rotate(45deg) translate(2px, -2px);
   .header, .drawer, .mobile-bar, .jumpnav { display: none !important; }
   body { padding-bottom: 0; }
 }
+
+/* --------------------------------------------------------- Ground beef page
+   /ground-beef, built from Kyle's build guide. Everything here is scoped to
+   the page (.gb) and reuses the tokens above.                                */
+
+.gb [id] { scroll-margin-top: calc(var(--header-h) + 12px); }
+
+/* Placeholder look for photo slots still waiting on Kyle's photography. */
+.gb-ph { border: 1px dashed var(--line-3); }
+.gb-ph .photo__note { background: rgba(247,245,242,.7); }
+
+/* Hero: full-height like the home page, photo note centred in the top half. */
+.gb-hero .hero__photo .photo { align-items: flex-start; justify-content: center; padding-top: clamp(28px, 5vw, 56px); }
+.gb-hero__line {
+  font-family: var(--display); font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+  color: rgba(255,255,255,.62); margin: clamp(22px, 2.6vw, 30px) 0 0;
+}
+@media (max-width: 599px) {
+  .gb-hero .hero__inner { text-align: center; }
+  .gb-hero .hero__sub { margin-left: auto; margin-right: auto; }
+}
+
+/* Why it's better: four across on desktop, 2 x 2 on tablet, stacked on mobile. */
+@media (min-width: 1000px) { .gb-why { grid-template-columns: repeat(4, 1fr); } }
+.gb-why .box__icon { color: var(--red); }
+
+/* Burgers: photo about 55%, text beside it; photo first on mobile. */
+.gb-burgers { display: grid; gap: clamp(32px, 5vw, 72px); align-items: start; }
+@media (min-width: 900px) { .gb-burgers { grid-template-columns: 55fr 45fr; } }
+.gb-burgers__photo { aspect-ratio: 4 / 3; }
+@media (max-width: 699px) { .gb-burgers__photo { aspect-ratio: 1 / 1; } }
+.gb-burgers .lede { margin-top: 20px; }
+
+.gb-feature { background: var(--ink); color: #fff; padding: clamp(24px, 2.6vw, 34px); margin-top: clamp(24px, 3vw, 34px); }
+.gb-feature .eyebrow { color: var(--blush); margin-bottom: 10px; }
+.gb-feature__name { color: #fff; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.15; letter-spacing: -.02em; }
+.gb-feature p:last-child { color: rgba(255,255,255,.78); margin: 12px 0 0; font-size: clamp(15px, 1.2vw, 16px); line-height: 1.6; }
+
+.gb-list { list-style: none; margin: clamp(16px, 2vw, 24px) 0 0; padding: 0; border-bottom: 1px solid var(--line-2); }
+.gb-list li {
+  display: grid; gap: 4px 24px; padding: 16px 0; border-top: 1px solid var(--line-2);
+}
+@media (min-width: 600px) { .gb-list li { grid-template-columns: minmax(150px, 2fr) 3fr; } }
+.gb-list__name { font-family: var(--display); font-weight: 600; font-size: 15px; color: var(--ink); letter-spacing: -.01em; }
+.gb-list__desc { font-size: 15px; line-height: 1.55; color: var(--muted); }
+
+/* Reviews: two location ratings under the heading, gold stars on the cards. */
+.gb-ratings { display: flex; justify-content: center; gap: clamp(32px, 6vw, 80px); flex-wrap: wrap; margin-top: clamp(24px, 3vw, 36px); }
+.gb-rating .rating__score { margin-top: 6px; }
+.gb-rating .rating__meta { margin-top: 8px; }
+.gb-stars { color: #E9A23B; font-size: 15px; letter-spacing: .08em; }
+.gb .review__name { font-weight: 600; }
+
+/* Store cards */
+.gb-stores { display: grid; gap: clamp(16px, 2vw, 28px); grid-template-columns: 1fr; }
+@media (min-width: 800px) { .gb-stores { grid-template-columns: 1fr 1fr; } }
+.gb-store { background: var(--white); border: 1px solid var(--line); padding: clamp(26px, 3vw, 44px); }
+.gb-store .eyebrow { margin-bottom: 14px; }
+.gb-store__name { font-size: clamp(22px, 2vw, 26px); letter-spacing: -.02em; }
+.gb-store__address { font-style: normal; color: var(--ink); margin-top: 14px; line-height: 1.6; }
+.gb-store__phone { display: inline-block; font-family: var(--display); font-weight: 600; font-size: 18px; color: var(--ink); margin-top: 10px; }
+.gb-store__hours { color: var(--muted); margin: 14px 0 0; line-height: 1.75; }
+.gb-store .btn-row { margin-top: clamp(20px, 2.4vw, 28px); }
+.gb-ph .photo__note { max-width: 440px; }
+.u-nowrap { white-space: nowrap; }
+.gb-hero { min-height: clamp(560px, 82vh, 760px); }
+.gb .review { margin: 0; }
