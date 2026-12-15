@@ -25,6 +25,9 @@ SITE_URL="https://davyjonesqualitymeats.ca"
 STORE_URL="https://shop.davyjonesqualitymeats.ca/"
 YEAR="$(date +%Y)"
 BUILD_DATE="$(date +%Y-%m-%d)"
+# /assets/* is cached for a year as immutable, so the stylesheet and script carry
+# a content hash. Without it, returning visitors get new HTML with old styles.
+ASSET_V="$(cat assets/css/site.css assets/js/site.js | cksum | cut -d' ' -f1)"
 
 WITH_DEMO_MARKET=0
 for arg in "$@"; do
@@ -106,7 +109,7 @@ substitute() {
   awk -v base="$base" -v title="$title" -v desc="$desc" -v path="$path" \
       -v active="$active" -v year="$YEAR" -v built="$BUILD_DATE" \
       -v siteurl="$SITE_URL" -v extra="$extra" -v storeurl="$STORE_URL" \
-      -v home="$home" '
+      -v home="$home" -v assetv="$ASSET_V" '
     function rep(line, key, val) {
       k = "{{" key "}}"
       while ((i = index(line, k)) > 0)
@@ -123,6 +126,7 @@ substitute() {
       line = rep(line, "SITE_URL", siteurl)
       line = rep(line, "STORE_URL", storeurl)
       line = rep(line, "YEAR", year)
+      line = rep(line, "ASSET_V", assetv)
       line = rep(line, "BUILD_DATE", built)
       line = rep(line, "HEAD_EXTRA", extra)
       if (active != "") line = rep(line, "A_" toupper(active), "aria-current=\"page\"")
