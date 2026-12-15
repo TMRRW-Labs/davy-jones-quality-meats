@@ -800,21 +800,28 @@ a.card:hover .card__more::after { transform: rotate(45deg) translate(2px, -2px);
 @media (min-width: 900px) { .gb-origin { grid-template-columns: 1fr 1fr; } }
 .gb-origin__photo { aspect-ratio: 4 / 3; }
 
-/* Made right here: slim dark band, text beside the logo, logo below on mobile. */
-.gb-made { background: var(--ink-warm); padding: clamp(44px, 5vw, 72px) 0; }
-.gb-made__inner { display: grid; gap: clamp(32px, 6vw, 96px); align-items: center; }
-@media (min-width: 700px) { .gb-made__inner { grid-template-columns: 1.5fr 1fr; } }
-@media (min-width: 900px) { .gb-made__inner { grid-template-columns: 1fr 1fr; } }
-.gb-made .gb-made__body {
-  font-size: clamp(16px, 1.3vw, 18px); line-height: 1.7; color: rgba(255,255,255,.76);
-  margin: clamp(16px, 1.8vw, 24px) 0 0; max-width: 560px;
-}
-.gb-made__logo img { width: 100%; max-width: 440px; height: auto; margin: 0 auto; }
-@media (max-width: 699px) { .gb-made__logo img { max-width: 250px; margin: 0; } }
-
 /* Why it's better: four across on desktop, 2 x 2 on tablet, stacked on mobile. */
 @media (min-width: 1000px) { .gb-why { grid-template-columns: repeat(4, 1fr); } }
 .gb-why .box__icon { color: var(--red); }
+
+/* Made right here: one wide box under the four, same hairline style, larger type. */
+.gb-made {
+  display: grid; gap: 18px; align-items: center;
+  margin-top: clamp(14px, 1.6vw, 24px); background: var(--white); border: 1px solid var(--line-2);
+  padding: clamp(28px, 3.4vw, 52px) clamp(22px, 2.6vw, 38px);
+}
+@media (min-width: 700px) {
+  .gb-made { grid-template-columns: auto 1fr; gap: 14px clamp(20px, 2.4vw, 32px); }
+  .gb-made > p { grid-column: 2; }
+}
+@media (min-width: 1000px) {
+  .gb-made { grid-template-columns: auto auto 1fr; }
+  .gb-made > p { grid-column: auto; padding-left: clamp(8px, 1.6vw, 24px); }
+}
+.gb-made__icon { color: var(--red); }
+.gb-made__icon svg { display: block; margin-left: -5px; }
+.gb-made__title { font-size: clamp(25px, 2.5vw, 36px); line-height: 1.1; }
+.gb-made > p { margin: 0; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.65; color: var(--muted); }
 
 /* Burgers: photo about 55%, text beside it; photo first on mobile. */
 .gb-burgers { display: grid; gap: clamp(32px, 5vw, 72px); align-items: start; }
