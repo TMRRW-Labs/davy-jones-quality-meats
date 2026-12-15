@@ -9,16 +9,14 @@ desc: Ground fresh in store every day by our butchers, from steak-quality Canadi
   <!-- 2 · Hero -->
   <section class="hero gb-hero">
     <div class="hero__photo">
-      <!-- PHOTO NEEDED (required, from Kyle). Swap the placeholder for:
-           <div class="photo">
-             <picture>
-               <source media="(max-width: 699px)" srcset="{{BASE}}assets/img/ground-beef/hero-mobile.jpg">
-               <img src="{{BASE}}assets/img/ground-beef/hero.jpg" width="2400" height="1200" alt="Fresh ground beef coming off the grinder at Davy Jones Quality Meats" fetchpriority="high">
-             </picture>
-           </div>
-           Desktop 2400 × 1200, mobile portrait crop 1080 × 1350, focal point centred. -->
-      <div class="photo gb-ph" role="img" aria-label="Fresh ground beef coming off the grinder at Davy Jones Quality Meats">
-        <span class="photo__note">Photo needed: close-up of fresh ground beef coming off the grinder<br>Desktop 2400 × 1200 px · Mobile 1080 × 1350 px</span>
+      <!-- Stand-in until the grinder shot arrives. Replace hero.jpg (2400 x 1200)
+           and hero-mobile.jpg (1080 x 1350), then restore the guide's alt text:
+           "Fresh ground beef coming off the grinder at Davy Jones Quality Meats". -->
+      <div class="photo">
+        <picture>
+          <source media="(max-width: 699px)" srcset="{{BASE}}assets/img/ground-beef/hero-mobile.jpg">
+          <img src="{{BASE}}assets/img/ground-beef/hero.jpg" width="1600" height="900" alt="Fresh ground beef at Davy Jones Quality Meats" fetchpriority="high">
+        </picture>
       </div>
     </div>
     <div class="hero__inner shell">
@@ -33,13 +31,16 @@ desc: Ground fresh in store every day by our butchers, from steak-quality Canadi
     </div>
   </section>
 
-  <!-- 3 · Where It Comes From (optional photo slot left out for now) -->
+  <!-- 3 · Where It Comes From -->
   <section class="section">
-    <div class="shell">
-      <div class="u-max-780">
+    <div class="shell gb-origin">
+      <div class="photo gb-origin__photo">
+        <img src="{{BASE}}assets/img/site/kyle-with-ribeyes.jpg" width="1200" height="1500" alt="Davy Jones butcher laying out fresh cut rib eye steaks in store" loading="lazy">
+      </div>
+      <div class="gb-origin__text">
         <p class="eyebrow">Where It Comes From</p>
         <h2 class="h2">It Starts with Quality Canadian Beef</h2>
-        <div class="prose prose--wide u-mt-l">
+        <div class="prose u-mt-l">
           <p>Our ground beef is made from quality Canadian beef, selected from trusted farms. Our own butchers cut it and grind it right here in our shops, so we know exactly what goes into every pound.</p>
           <p>Much of it comes from the trim off the same quality cuts we sell as steaks. Ask anyone behind the counter and they'll tell you.</p>
         </div>
@@ -48,15 +49,15 @@ desc: Ground fresh in store every day by our butchers, from steak-quality Canadi
   </section>
 
   <!-- 4 · Made Right Here, Every Day -->
-  <section class="section section--bone">
-    <div class="shell">
-      <div class="u-max-780">
-        <p class="eyebrow">How It's Made</p>
-        <h2 class="h2">Made Right Here, Every Day</h2>
-        <div class="prose prose--wide u-mt-l">
-          <p>Our butchers grind our beef fresh in store every day and pack it by hand. You'll find it fresh in our case, or in 5 × 1 lb packs ready for your freezer, in medium and lean.</p>
-        </div>
-      </div>
+  <section class="band gb-made">
+    <div class="photo photo--band">
+      <img src="{{BASE}}assets/img/products/regular-ground-beef.jpg" width="900" height="600" alt="Close-up of freshly ground beef" loading="lazy">
+    </div>
+    <div class="band__body on-dark">
+      <p class="eyebrow">How It's Made</p>
+      <h2 class="h2"><span class="u-nowrap">Made Right Here,</span> Every Day</h2>
+      <p class="gb-made__lead">Our butchers grind our beef fresh in store every day and pack it by hand.</p>
+      <p class="gb-made__more">You'll find it fresh in our case, or in 5 × 1 lb packs ready for your freezer, in medium and lean.</p>
     </div>
   </section>
 
@@ -94,16 +95,11 @@ desc: Ground fresh in store every day by our butchers, from steak-quality Canadi
   <section class="section section--bone">
     <div class="shell">
       <div class="gb-burgers">
-        <!-- PHOTO NEEDED (required, from Kyle). Swap the placeholder for:
-             <div class="photo gb-burgers__photo">
-               <picture>
-                 <source media="(max-width: 699px)" srcset="{{BASE}}assets/img/ground-beef/signature-burgers-square.jpg">
-                 <img src="{{BASE}}assets/img/ground-beef/signature-burgers.jpg" width="1800" height="1350" alt="Fresh store-made Signature Steak Burger patties at Davy Jones Quality Meats" loading="lazy">
-               </picture>
-             </div>
-             Raw patties only, Signature in front, marbling visible. Desktop 1800 × 1350 (4:3), mobile square 1080 × 1080. -->
-        <div class="photo gb-ph gb-burgers__photo" role="img" aria-label="Fresh store-made Signature Steak Burger patties at Davy Jones Quality Meats">
-          <span class="photo__note">Photo needed: fresh raw Signature Steak Burger patties, close-up<br>Desktop 1800 × 1350 px · Mobile 1080 × 1080 px</span>
+        <div class="photo gb-burgers__photo">
+          <picture>
+            <source media="(max-width: 699px)" srcset="{{BASE}}assets/img/ground-beef/signature-burgers-square.jpg">
+            <img src="{{BASE}}assets/img/ground-beef/signature-burgers.jpg" width="1333" height="1000" alt="Fresh store-made Signature Steak Burger patties at Davy Jones Quality Meats" loading="lazy">
+          </picture>
         </div>
 
         <div class="gb-burgers__text">
