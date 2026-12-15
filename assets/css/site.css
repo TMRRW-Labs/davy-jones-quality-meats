@@ -804,10 +804,10 @@ a.card:hover .card__more::after { transform: rotate(45deg) translate(2px, -2px);
 @media (min-width: 1000px) { .gb-why { grid-template-columns: repeat(4, 1fr); } }
 .gb-why .box__icon { color: var(--red); }
 
-/* Made right here: one wide box under the four, same hairline style, larger type. */
+/* Made right here: one wide box under the four, shaded like .callout, larger type. */
 .gb-made {
   display: grid; gap: 18px; align-items: center;
-  margin-top: clamp(14px, 1.6vw, 24px); background: var(--white); border: 1px solid var(--line-2);
+  margin-top: clamp(14px, 1.6vw, 24px); background: var(--bone); border: 1px solid var(--line-2); border-left: 3px solid var(--red);
   padding: clamp(28px, 3.4vw, 52px) clamp(22px, 2.6vw, 38px);
 }
 @media (min-width: 700px) {
